@@ -1,0 +1,11 @@
+menuentry "Win 11" {
+    set root='hd0,gpt1'
+    chainloader /efi/boot/bootx64win.efi
+}
+
+
+Dism /Split-Image /ImageFile:"C:\Users\david\Desktop\win\sources\install.wim" /SWMFile:"C:\Users\david\Desktop\win\sources\install.swm" /FileSize:3700
+
+
+sudo apt install fatresize
+sudo fatresize /dev/sdXX -s 20G -p -v
